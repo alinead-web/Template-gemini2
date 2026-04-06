@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title"><!-- auto --></title>
+<meta name="description" id="page-desc" content="">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>" id="favicon">
+
+<!-- GOOGLE ANALYTICS -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════
+   VARIABLES COULEURS — TEMPLATE V3 (ROBUSTE/BTP)
+   ══════════════════════════════════════ */
+:root {
+  /* PALETTE 1 — Jaune/Noir (Défaut : Rénovation, Toiture, Maçonnerie, Chantier) */
+  --primary:   #facc15; 
+  --primary-d: #eab308; 
+  --dark:      #0f172a; 
+  --dark-l:    #1e293b;
+  --bg:        #f8fafc; 
+  --surface:   #ffffff; 
+  --text:      #334155; 
+  --muted:     #64748b; 
+  --border:    #cbd5e1;
+
+  /* PALETTE 2 — Rouge Brique (Façadier, Plaquiste, Menuisier)
+  --primary: #dc2626; --primary-d: #b91c1c; --dark: #171717; --dark-l: #262626; --bg: #f5f5f5; --surface: #ffffff; --text: #404040; --muted: #737373; --border: #d4d4d4; */
+
+  /* PALETTE 3 — Bleu Acier (Menuiserie, Serrurerie, Métallerie)
+  --primary: #0284c7; --primary-d: #0369a1; --dark: #0f172a; --dark-l: #1e293b; --bg: #f8fafc; --surface: #ffffff; --text: #334155; --muted: #64748b; --border: #cbd5e1; */
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,.nav-logo{font-family:'Montserrat',sans-serif;text-transform:uppercase;}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:all .6s ease-out}
+.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* LAYOUT GLOBAL */
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:90px 0}
+.sec-head{margin-bottom:48px;border-left:8px solid var(--primary);padding-left:20px}
+.sec-tag{color:var(--primary);font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block}
+.sec-title{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;color:var(--dark);margin-bottom:16px;font-weight:900}
+.sec-desc{color:var(--text);font-size:1.1rem;max-width:600px}
+
+/* BOUTONS FLOTTANTS */
+.wa-btn{position:fixed;bottom:24px;right:24px;z-index:300;width:60px;height:60px;border-radius:0;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:6px 6px 0px rgba(0,0,0,.15);text-decoration:none;transition:transform .2s;color:white;border:2px solid var(--dark)}
+.wa-btn:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0px rgba(0,0,0,.2)}
+.rappel-btn{position:fixed;bottom:104px;right:24px;z-index:299;width:60px;height:60px;background:var(--primary);border:2px solid var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:6px 6px 0px rgba(0,0,0,.15);transition:all .2s;color:var(--dark)}
+.rappel-btn:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0px rgba(0,0,0,.2)}
+.rappel-pop{position:fixed;bottom:184px;right:24px;z-index:300;display:none;background:var(--surface);border:2px solid var(--dark);padding:24px;width:320px;box-shadow:8px 8px 0px rgba(0,0,0,.15)}
+.rappel-pop h4{font-size:1.2rem;margin-bottom:8px;color:var(--dark)}
+.rappel-pop p{font-size:.9rem;margin-bottom:16px;font-weight:600}
+.rappel-pop input{width:100%;background:var(--bg);border:2px solid var(--dark);font-family:'Open Sans',sans-serif;font-size:1rem;padding:12px;outline:none;margin-bottom:12px;font-weight:600}
+.rappel-pop input:focus{background:var(--surface)}
+.rappel-pop .send{width:100%;background:var(--dark);color:white;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;padding:14px;border:none;cursor:pointer;transition:background .2s}
+.rappel-pop .send:hover{background:var(--primary);color:var(--dark)}
+.rappel-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--dark);cursor:pointer;font-size:1.5rem;font-weight:bold}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;background:var(--dark);height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:4px solid var(--primary)}
+.nav-logo{font-size:1.5rem;font-weight:900;color:white;text-decoration:none;letter-spacing:1px}
+.nav-logo span{color:var(--primary)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:700;color:white;text-decoration:none;text-transform:uppercase;letter-spacing:1px;transition:color .2s}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta{display:flex;align-items:center;gap:10px;background:var(--primary);color:var(--dark);padding:12px 24px;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:800;text-transform:uppercase;text-decoration:none;border:2px solid var(--primary);transition:all .2s}
+.nav-cta:hover{background:transparent;color:var(--primary)}
+
+/* HERO */
+.hero{position:relative;padding:160px 0 120px;background:var(--dark);clip-path:polygon(0 0, 100% 0, 100% 90%, 0 100%);min-height:85vh;display:flex;align-items:center}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600') center/cover;opacity:0.3;filter:grayscale(50%)}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero-text h1{font-size:clamp(3rem,6vw,5rem);color:white;line-height:1;margin-bottom:24px;text-shadow:2px 2px 0px rgba(0,0,0,.5)}
+.hero-text h1 span{color:var(--primary)}
+.hero-text p{font-size:1.2rem;color:white;font-weight:600;margin-bottom:40px;max-width:500px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:10px;background:var(--primary);border:2px solid var(--primary);color:var(--dark);font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .2s;box-shadow:4px 4px 0px rgba(255,255,255,.1)}
+.btn-p:hover{background:var(--dark);color:var(--primary);box-shadow:none}
+.btn-o{display:inline-flex;align-items:center;gap:10px;background:transparent;border:2px solid white;color:white;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .2s}
+.btn-o:hover{background:white;color:var(--dark)}
+.hero-box{background:var(--primary);padding:40px;border:4px solid var(--dark);box-shadow:12px 12px 0px rgba(0,0,0,.3);transform:rotate(2deg)}
+.hero-box h3{color:var(--dark);font-size:1.5rem;margin-bottom:16px}
+.hb-item{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--dark);font-size:1.1rem;margin-bottom:12px;border-bottom:2px solid rgba(0,0,0,.1);padding-bottom:12px}
+
+/* BANDEAU URGENCE */
+.urgence{background:var(--primary);padding:40px 0;border-top:4px solid var(--dark);border-bottom:4px solid var(--dark)}
+.urg-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.urg-text h2{font-size:2rem;color:var(--dark);margin-bottom:8px}
+.urg-text p{color:var(--dark);font-weight:700;font-size:1.1rem}
+.urg-btn{background:var(--dark);color:white;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.2rem;text-transform:uppercase;padding:16px 40px;text-decoration:none;border:2px solid var(--dark);transition:all .2s}
+.urg-btn:hover{background:transparent;color:var(--dark)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
+.srv-card{background:var(--surface);border:2px solid var(--dark);padding:40px 32px;transition:all .2s;position:relative}
+.srv-card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0px var(--primary)}
+.srv-ico{font-size:2.5rem;margin-bottom:24px;display:inline-block}
+.srv-card h3{font-size:1.3rem;color:var(--dark);margin-bottom:16px}
+.srv-card p{font-weight:600;color:var(--text)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;height:500px;object-fit:cover;border:4px solid var(--dark);box-shadow:16px 16px 0px var(--primary)}
+.about-list{list-style:none;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-list li{display:flex;align-items:flex-start;gap:12px;font-weight:700;color:var(--dark)}
+.about-list li svg{color:var(--primary);flex-shrink:0;margin-top:2px}
+.about-stats{display:flex;gap:32px;margin-top:48px;padding-top:32px;border-top:2px solid var(--border)}
+.stat-n{font-family:'Montserrat',sans-serif;font-size:3rem;font-weight:900;color:var(--dark);line-height:1}
+.stat-l{font-weight:700;text-transform:uppercase;font-size:.85rem;color:var(--muted);margin-top:8px}
+
+/* AVIS */
+#avis{background:var(--dark);color:white}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.avis-card{background:var(--dark-l);border:2px solid var(--primary);padding:32px}
+.avis-stars{color:var(--primary);font-size:1.2rem;margin-bottom:16px}
+.avis-text{font-size:1.05rem;line-height:1.7;margin-bottom:24px;font-weight:600}
+.avis-meta{display:flex;align-items:center;gap:16px;border-top:2px solid rgba(255,255,255,.1);padding-top:16px}
+.avis-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;color:var(--primary)}
+.avis-date{font-size:.85rem;color:rgba(255,255,255,.5)}
+
+/* ZONE & FAQ */
+.faq-zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.faq-item{border:2px solid var(--dark);background:var(--surface);margin-bottom:16px;transition:all .2s}
+.faq-item.open{box-shadow:6px 6px 0px var(--primary)}
+.faq-q{padding:20px 24px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.05rem;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-icon{font-size:1.5rem;font-weight:bold;color:var(--primary);transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:0 24px 24px;font-weight:600}
+.zone-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{background:var(--dark);color:white;font-weight:700;padding:8px 16px;text-transform:uppercase;font-size:.85rem}
+.zone-map{height:300px;border:4px solid var(--dark);box-shadow:8px 8px 0px var(--primary)}
+.zone-map iframe{width:100%;height:100%;border:none;display:block}
+
+/* PHOTOS GRID */
+.photos-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--dark);border-bottom:4px solid var(--dark)}
+.photos-grid img{width:100%;height:300px;object-fit:cover;display:block;border-right:4px solid var(--dark);filter:grayscale(20%);transition:filter .3s}
+.photos-grid img:last-child{border-right:none}
+.photos-grid img:hover{filter:grayscale(0%)}
+
+/* CONTACT */
+#contact{background:var(--primary)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;background:var(--surface);border:4px solid var(--dark);padding:48px;box-shadow:16px 16px 0px var(--dark)}
+.c-info{display:flex;flex-direction:column;gap:24px}
+.c-card{display:flex;align-items:center;gap:24px;padding:24px;border:2px solid var(--dark);text-decoration:none;color:var(--dark);transition:all .2s}
+.c-card:hover{background:var(--dark);color:white}
+.c-card:hover svg{stroke:var(--primary)}
+.c-card strong{display:block;font-family:'Montserrat',sans-serif;font-size:1.2rem;margin-bottom:4px}
+.c-card span{font-weight:600;font-size:.95rem}
+.c-form .form-grp{margin-bottom:20px}
+.c-form label{display:block;font-family:'Montserrat',sans-serif;font-weight:800;margin-bottom:8px;color:var(--dark)}
+.c-form input, .c-form select, .c-form textarea{width:100%;background:var(--bg);border:2px solid var(--dark);padding:14px;font-family:'Open Sans',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:background .2s}
+.c-form input:focus, .c-form select:focus, .c-form textarea:focus{background:white}
+.c-form textarea{min-height:120px;resize:vertical}
+.form-btn{width:100%;background:var(--dark);color:white;font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;padding:16px;border:2px solid var(--dark);cursor:pointer;transition:all .2s}
+.form-btn:hover:not(:disabled){background:var(--primary);color:var(--dark)}
+#form-status{margin-top:16px;font-weight:700;text-align:center;padding:12px;display:none;border:2px solid var(--dark)}
+
+/* FOOTER */
+footer{background:var(--dark);padding:64px 0 24px;color:white}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.foot-logo{font-size:1.8rem;font-weight:900;font-family:'Montserrat',sans-serif;color:white;text-decoration:none;display:block;margin-bottom:16px}
+.foot-logo span{color:var(--primary)}
+.foot-desc{color:rgba(255,255,255,.7);font-weight:600;max-width:300px}
+.foot-col h4{color:var(--primary);margin-bottom:24px;font-size:1.1rem}
+.foot-col p, .foot-col a{display:block;color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;margin-bottom:12px;transition:color .2s}
+.foot-col a:hover{color:var(--primary)}
+.foot-bot{border-top:2px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-weight:600;font-size:.85rem;color:rgba(255,255,255,.5)}
+
+/* COOKIE */
+.cookie-bar{position:fixed;bottom:0;left:0;width:100%;background:var(--dark);border-top:4px solid var(--primary);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;z-index:500;display:none}
+.cookie-bar p{color:white;font-weight:600;font-size:.9rem}
+.c-btns{display:flex;gap:12px}
+.c-btn{font-family:'Montserrat',sans-serif;font-weight:800;text-transform:uppercase;padding:10px 20px;border:2px solid var(--primary);cursor:pointer;font-size:.85rem}
+.c-ok{background:var(--primary);color:var(--dark)}
+.c-no{background:transparent;color:white}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+  nav{padding:0 24px} .nav-links{display:none}
+  .hero{clip-path:none;padding:120px 0 80px}
+  .hero-content{grid-template-columns:1fr}
+  .hero-box{transform:none;max-width:500px}
+  .about-grid, .faq-zone-grid, .contact-wrap{grid-template-columns:1fr;gap:48px}
+  .avis-grid{grid-template-columns:1fr}
+  .photos-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .contact-wrap{padding:24px}
+  .urg-inner{justify-content:center;text-align:center}
+  .cookie-bar{flex-direction:column;gap:16px;text-align:center;padding:24px}
+}
+@media(max-width:600px){
+  .about-list, .about-stats{grid-template-columns:1fr;gap:24px}
+  .photos-grid{display:flex;flex-direction:column}
+  .photos-grid img{border-right:none;border-bottom:4px solid var(--dark)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     ██████╗  ZONE DE CONFIGURATION ████████████████████
+     MÊME OBJET CLIENT QUE LES TEMPLATES V1 & V2 !
+     ═══════════════════════════════════════════════════ -->
+<script>
+const CLIENT = {
+  // ── IDENTITÉ ──────────────────────────────────────────
+  nom:          "Toiture Pro",                 
+  metier:       "Couverture & Charpente", 
+  metier_court: "Couvreur",                  
+  ville:        "Toulouse",
+  departement:  "Haute-Garonne (31)",
+
+  // ── CONTACT ───────────────────────────────────────────
+  tel:          "06 XX XX XX XX",
+  tel_clean:    "06XXXXXXXX",               
+  email:        "contact@toiture-pro.fr",
+  adresse:      "18 Route d'Espagne, 31100 Toulouse",
+  horaires:     "Lun – Sam · Intervention 7j/7",       
+
+  // ── COORDONNÉES GPS pour la carte ─────────────────────
+  lat:          "43.58",
+  lng:          "1.43",
+
+  // ── FORMSPREE ID ──────────────────────────────────────
+  formspree:    "xpqykwwa",                 
+
+  // ── NOTE GOOGLE ───────────────────────────────────────
+  note:         "4,8",
+  nb_avis:      "34",
+
+  // ── SERVICES ──────────────────────────────────────────
+  services: [
+    { ico: "🏠", titre: "Rénovation de Toiture", desc: "Remplacement de tuiles, ardoises et zinc. Réfection complète pour une étanchéité parfaite et durable." },
+    { ico: "🪵", titre: "Traitement de Charpente", desc: "Traitement préventif et curatif contre les insectes xylophages. Renforcement de structure." },
+    { ico: "💧", titre: "Étanchéité & Fuites", desc: "Recherche de fuites et réparation rapide suite aux intempéries. Mise hors d'eau immédiate." },
+    { ico: "🧹", titre: "Démoussage & Entretien", desc: "Nettoyage haute pression, traitement hydrofuge et démoussage pour prolonger la vie de votre toit." },
+    { ico: "🪟", titre: "Pose de Velux", desc: "Création d'ouvertures de toit et installation de fenêtres de toit pour plus de luminosité." },
+    { ico: "🧱", titre: "Zinguerie & Gouttières", desc: "Pose et réparation de gouttières, chéneaux et habillages de planches de rive en aluminium/zinc." },
+  ],
+
+  // ── AVIS GOOGLE ───────────────────────────────────────
+  avis: [
+    { initiales: "PB", nom: "Pierre B.", date: "Il y a 2 semaines", texte: "Suite à la tempête, intervention le jour même pour bâcher le toit. Les réparations ont suivi très vite. Une équipe solide." },
+    { initiales: "LM", nom: "Laurent M.", date: "Il y a 2 mois", texte: "Rénovation complète de notre toiture toulousaine. Artisan ponctuel, devis respecté et chantier laissé propre. Parfait." },
+    { initiales: "SJ", nom: "Sophie J.", date: "Il y a 5 mois", texte: "Très bon contact. Le démoussage a redonné un coup de jeune à la maison. Prix très corrects." },
+  ],
+
+  // ── FAQ ───────────────────────────────────────────────
+  faq: [
+    { q: "Intervenez-vous pour des fuites urgentes ?", r: "Oui, nous proposons un service de mise hors d'eau rapide 7j/7 en cas de sinistre ou d'intempéries sur Toulouse et sa couronne." },
+    { q: "Les travaux sont-ils garantis ?", r: "Toutes nos réfections complètes de toiture et créations de charpente sont couvertes par notre garantie décennale." },
+    { q: "Faites-vous des devis gratuits ?", r: "Le déplacement, l'inspection de votre toiture et l'établissement du devis sont 100% gratuits et sans engagement." },
+    { q: "À quelle fréquence faut-il démousser son toit ?", r: "Il est conseillé de procéder à un nettoyage et traitement hydrofuge tous les 5 à 10 ans selon l'exposition de votre maison." },
+  ],
+
+  // ── ZONE D'INTERVENTION ──────────────────────────────
+  zone: [ "Toulouse", "Colomiers", "Tournefeuille", "Blagnac", "Muret", "Cugnaux", "Balma", "Castanet-Tolosan", "Saint-Orens", "L'Union" ],
+
+  // ── PHOTOS (URLs) ────────────────────────────────────
+  photos: [
+    { url: "https://images.unsplash.com/photo-1632759145355-1e35ffb0b021?w=600&q=80", legende: "Tuiles" },
+    { url: "https://images.unsplash.com/photo-1541888051-5e26a2e4ffea?w=600&q=80", legende: "Charpente" },
+    { url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80", legende: "Chantier" },
+    { url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80", legende: "Maison" },
+  ],
+
+  // ── PHOTO PRINCIPALE about ────────────────────────────
+  photo_about: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+
+  // ── STATS ─────────────────────────────────────────────
+  stats: [
+    { n: "15", label: "Ans d'expertise" },
+    { n: "10", label: "Garantie Décennale" },
+  ],
+
+  // ── ARGUMENTS ─────────────────────────────────────────
+  arguments: [
+    "Garantie Décennale & Responsabilité Civile",
+    "Déplacement et devis gratuit sous 48h",
+    "Matériaux certifiés et résistants",
+    "Intervention d'urgence mise hors d'eau",
+    "Artisan qualifié RGE"
+  ],
+};
+</script>
+
+<!-- COOKIE -->
+<div class="cookie-bar" id="cookie">
+  <p>🍪 Nous utilisons des cookies pour le suivi d'audience. Acceptez-vous ?</p>
+  <div class="c-btns">
+    <button class="c-btn c-no" onclick="refuserCookies()">Refuser</button>
+    <button class="c-btn c-ok" onclick="accepterCookies()">Accepter</button>
+  </div>
+</div>
+
+<!-- RAPPEL -->
+<div class="rappel-pop" id="rappel-pop">
+  <button class="rappel-close" onclick="document.getElementById('rappel-pop').style.display='none'">×</button>
+  <h4>Urgence ou Devis ?</h4>
+  <p>Laissez votre numéro, le chef de chantier vous rappelle.</p>
+  <input type="tel" id="rappel-tel" placeholder="06 XX XX XX XX">
+  <button class="send" onclick="envoyerRappel()">Rappelez-moi</button>
+  <p id="rappel-status"></p>
+</div>
+<button class="rappel-btn" onclick="toggleRappel()" title="Être rappelé">
+  <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21L8.8 10.8a11.04 11.04 0 005.4 5.4l1.413-1.424a1 1 0 011.21-.502l4.493 1.498A1 1 0 0121 16.72V20a2 2 0 01-2 2C9.163 22 2 14.837 2 6V5z"/></svg>
+</button>
+<a class="wa-btn" id="wa-link" href="#" target="_blank" rel="noopener">
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" id="nav-logo-txt"></a>
+  <ul class="nav-links">
+    <li><a href="#services">Prestations</a></li>
+    <li><a href="#about">L'Entreprise</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#faq">FAQ & Zone</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Devis Gratuit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img" id="hero-img"></div>
+  <div class="container hero-content">
+    <div class="hero-text reveal">
+      <h1 id="hero-h1"></h1>
+      <p id="hero-desc"></p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-p">Demander un devis</a>
+        <a href="#" class="btn-o" id="hero-tel">Nous appeler</a>
+      </div>
+    </div>
+    <div class="hero-box reveal d2">
+      <h3>Artisan de confiance</h3>
+      <div class="hb-item">⭐ Note Google : <span id="hb-note" style="color:var(--dark);font-weight:900"></span> / 5</div>
+      <div class="hb-item">📍 Secteur : <span id="hb-dep"></span></div>
+      <div class="hb-item" style="border:none;padding:0;margin:0">⏱️ <span id="hb-horaires"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCE -->
+<div class="urgence">
+  <div class="container urg-inner">
+    <div class="urg-text">
+      <h2>Urgence <span id="urg-metier"></span> ? Fuite, Dépannage ?</h2>
+      <p>Intervention immédiate. Mise hors d'eau et sécurisation.</p>
+    </div>
+    <a href="#" id="urg-tel" class="urg-btn">📞 Appeler Maintenant</a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Savoir-faire</span>
+      <h2 class="sec-title">Nos Prestations</h2>
+      <p class="sec-desc">De la petite réparation à la réfection complète, nous garantissons un travail dans les règles de l'art.</p>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--surface)">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="sec-tag">L'Entreprise</span>
+      <h2 class="sec-title">L'Expertise d'un vrai professionnel</h2>
+      <p class="sec-desc">Basée à <strong id="ab-ville"></strong>, notre entreprise met son savoir-faire à votre service pour des travaux solides et durables.</p>
+      <ul class="about-list" id="about-list"></ul>
+      <div class="about-stats" id="about-stats"></div>
+    </div>
+    <div class="about-img reveal d2"><img src="" id="about-img-src" alt="Chantier"></div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<div class="photos-grid" id="photos-grid"></div>
+
+<!-- AVIS -->
+<section id="avis">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="color:var(--primary)">Réputation</span>
+      <h2 class="sec-title" style="color:white">Ce qu'ils disent de nous</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.8)">La satisfaction de nos clients est notre meilleure publicité.</p>
+    </div>
+    <div class="avis-grid" id="avis-grid"></div>
+  </div>
+</section>
+
+<!-- FAQ & ZONE -->
+<section id="faq">
+  <div class="container faq-zone-grid">
+    <div class="reveal">
+      <span class="sec-tag">Pratique</span>
+      <h2 class="sec-title">Questions fréquentes</h2>
+      <div id="faq-grid"></div>
+    </div>
+    <div class="reveal d2">
+      <span class="sec-tag">Secteur</span>
+      <h2 class="sec-title">Zone d'intervention</h2>
+      <p style="font-weight:600;margin-bottom:16px">Déplacement sur <span id="z-ville"></span> et toutes les communes alentours.</p>
+      <div class="zone-tags" id="zone-tags"></div>
+      <div class="zone-map"><iframe id="zone-map" src="" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="c-info reveal">
+        <h2 style="font-family:'Montserrat',sans-serif;font-size:2.5rem;font-weight:900;color:var(--dark);margin-bottom:8px">Contact</h2>
+        <p style="font-weight:700;margin-bottom:16px">Un projet ? Une urgence ? Devis 100% gratuit.</p>
+        
+        <a href="#" id="c-tel" class="c-card">
+          <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21L8.8 10.8a11.04 11.04 0 005.4 5.4l1.413-1.424a1 1 0 011.21-.502l4.493 1.498A1 1 0 0121 16.72V20a2 2 0 01-2 2C9.163 22 2 14.837 2 6V5z"/></svg>
+          <div><strong id="c-tel-txt"></strong><span>Ligne directe</span></div>
+        </a>
+        <div class="c-card" style="cursor:default">
+          <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <div><strong id="c-mail-txt"></strong><span>Email</span></div>
+        </div>
+        <div class="c-card" style="cursor:default">
+          <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+          <div><strong id="c-adr-txt"></strong><span id="c-adr-sub"></span></div>
+        </div>
+      </div>
+      
+      <div class="c-form reveal d2">
+        <div class="form-grp"><label>Nom ou Entreprise</label><input type="text" id="f-nom" placeholder="Votre nom"></div>
+        <div class="form-grp"><label>Téléphone</label><input type="tel" id="f-tel" placeholder="06 XX XX XX XX"></div>
+        <div class="form-grp"><label>Type de travaux</label><select id="f-type"><option value="">Sélectionner</option></select></div>
+        <div class="form-grp"><label>Message</label><textarea id="f-msg" placeholder="Détails du chantier..."></textarea></div>
+        <button class="form-btn" id="form-btn" onclick="envoyerDevis()">Envoyer la demande</button>
+        <p id="form-status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a href="#" class="foot-logo" id="f-logo"></a>
+        <p class="foot-desc" id="f-desc"></p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <a href="#services">Prestations</a>
+        <a href="#about">L'Entreprise</a>
+        <a href="#avis">Avis Clients</a>
+        <a href="#faq">FAQ & Secteur</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <p id="f-tel2"></p>
+        <p id="f-mail"></p>
+        <p id="f-adr" style="margin-top:16px"></p>
+      </div>
+    </div>
+    <div class="foot-bot" id="f-bot"></div>
+  </div>
+</footer>
+
+<script>
+// ════════════════════════════════════════
+//  INJECTION AUTOMATIQUE DU CONTENU (V3)
+// ════════════════════════════════════════
+function $(id){ return document.getElementById(id); }
+function h(el, html){ if(el) el.innerHTML = html; }
+function t(el, txt){ if(el) el.textContent = txt; }
+const C = CLIENT;
+const telLink = 'tel:' + C.tel_clean;
+const waLink  = 'https://wa.me/33' + C.tel_clean.replace(/^0/,'') + '?text=Bonjour%2C%20je%20souhaite%20un%20devis.';
+
+// HEAD
+document.title = C.nom + ' | ' + C.metier_court + ' ' + C.ville;
+$('page-desc').content = 'Entreprise ' + C.metier_court.toLowerCase() + ' à ' + C.ville + '. ' + C.metier + '. Devis gratuit, travail de qualité. Note Google ' + C.note + '/5.';
+const schema = { "@context":"https://schema.org","@type":"LocalBusiness","name":C.nom,"telephone":"+33"+C.tel_clean.replace(/^0/,''),"address":{"@type":"PostalAddress","streetAddress":C.adresse,"addressLocality":C.ville,"addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":C.lat,"longitude":C.lng},"aggregateRating":{"@type":"AggregateRating","ratingValue":C.note.replace(',','.'),"reviewCount":C.nb_avis,"bestRating":"5"} };
+const s = document.createElement('script'); s.type='application/ld+json'; s.text=JSON.stringify(schema); document.head.appendChild(s);
+
+// NAV
+h('nav-logo-txt', C.nom.split(' ')[0] + ' <span>' + (C.nom.split(' ').slice(1).join(' ')||'') + '</span>');
+$('wa-link').href = waLink;
+
+// HERO
+$('hero-img').style.backgroundImage = "url('" + C.photo_about + "')";
+h('hero-h1', C.metier + '<br><span>' + C.ville + '</span>');
+t('hero-desc', 'Travaux professionnels garantis dans tout le ' + C.departement + '. Un savoir-faire reconnu pour tous vos chantiers.');
+$('hero-tel').href = telLink;
+t('hb-note', C.note); t('hb-dep', C.departement); t('hb-horaires', C.horaires);
+
+// URGENCE
+t('urg-metier', C.metier_court.toUpperCase());
+$('urg-tel').href = telLink;
+
+// SERVICES
+h('services-grid', C.services.map((s,i)=>`
+  <div class="srv-card reveal d${(i%3)+1}">
+    <div class="srv-ico">${s.ico}</div>
+    <h3>${s.titre}</h3>
+    <p>${s.desc}</p>
+  </div>`).join(''));
+const sel = $('f-type');
+C.services.forEach(s=>{ const o=document.createElement('option'); o.textContent=s.titre; sel.appendChild(o); });
+
+// ABOUT
+t('ab-ville', C.ville);
+$('about-img-src').src = C.photo_about;
+h('about-list', C.arguments.map(a=>`<li><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>${a}</li>`).join(''));
+h('about-stats', C.stats.map(s=>`<div><div class="stat-n" data-target="${s.n}">0</div><div class="stat-l">${s.label}</div></div>`).join(''));
+
+// PHOTOS
+const p = C.photos.length >= 4 ? C.photos : [...C.photos, ...C.photos, ...C.photos].slice(0,4);
+h('photos-grid', p.map(img=>`<img src="${img.url}" alt="${img.legende}" loading="lazy">`).join(''));
+
+// AVIS
+h('avis-grid', C.avis.map((a,i)=>`
+  <div class="avis-card reveal d${i+1}">
+    <div class="avis-stars">★★★★★</div>
+    <div class="avis-text">« ${a.texte} »</div>
+    <div class="avis-meta">
+      <div><div class="avis-name">${a.nom}</div><div class="avis-date">${a.date}</div></div>
+    </div>
+  </div>`).join(''));
+
+// FAQ
+h('faq-grid', C.faq.map(f=>`
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">${f.q}<div class="faq-icon">+</div></div>
+    <div class="faq-a"><p>${f.r}</p></div>
+  </div>`).join(''));
+
+// ZONE
+t('z-ville', C.ville);
+h('zone-tags', C.zone.map(z=>`<span class="tag">${z}</span>`).join(''));
+$('zone-map').src = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10000!2d${C.lng}!3d${C.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z${encodeURIComponent(C.adresse)}!5e0!3m2!1sfr!2sfr!4v1710000000000!5m2!1sfr!2sfr`;
+
+// CONTACT
+$('c-tel').href = telLink; t('c-tel-txt', C.tel);
+t('c-mail-txt', C.email);
+t('c-adr-txt', C.adresse.split(',')[0]); t('c-adr-sub', C.adresse.split(',').slice(1).join(',').trim());
+
+// FOOTER
+h('f-logo', C.nom.split(' ')[0] + ' <span>' + (C.nom.split(' ').slice(1).join(' ')||'') + '</span>');
+t('f-desc', C.metier + ' sur ' + C.ville + ' et le ' + C.departement + '. Expertise et solidité.');
+t('f-tel2', '📞 ' + C.tel); t('f-mail', '✉️ ' + C.email); t('f-adr', '📍 ' + C.adresse);
+t('f-bot', '© ' + new Date().getFullYear() + ' ' + C.nom + ' · Tous droits réservés · Design V3 BTP');
+
+// ════════════════════════════════════════
+//  JS LOGIC
+// ════════════════════════════════════════
+var obs = new IntersectionObserver(e=>{ e.forEach(x=>{ if(x.isIntersecting) x.target.classList.add('on'); }); }, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+var cntSt = false;
+var obsStats = new IntersectionObserver(e=>{
+  if(e[0].isIntersecting && !cntSt){
+    cntSt = true;
+    document.querySelectorAll('.stat-n[data-target]').forEach(el=>{
+      var trg = parseInt(el.getAttribute('data-target')); var start=null;
+      function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/1500,1); el.textContent=Math.floor(p*trg)+'+'; if(p<1) requestAnimationFrame(step); else el.textContent=trg+'+'; }
+      requestAnimationFrame(step);
+    });
+  }
+},{threshold:0.3});
+if($('about-stats')) obsStats.observe($('about-stats'));
+
+function toggleFaq(el){
+  var item = el.parentElement; var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+function toggleRappel(){
+  var b = $('rappel-pop'); b.style.display = b.style.display==='block' ? 'none' : 'block';
+  if(b.style.display==='block') setTimeout(()=>$('rappel-tel').focus(), 100);
+}
+
+async function envoyerRappel(){
+  var tel = $('rappel-tel').value.trim(); var st = $('rappel-status'); var btn = document.querySelector('.rappel-pop .send');
+  if(!tel){ st.style.display='block'; st.style.borderColor='#facc15'; st.textContent='Entrez votre numéro.'; return; }
+  btn.textContent='Envoi…'; btn.disabled=true;
+  try {
+    var res = await fetch('https://formspree.io/f/'+C.formspree, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({_subject:'Demande de rappel BTP', telephone:tel}) });
+    st.style.display='block';
+    if(res.ok){ st.style.borderColor='#10b981'; st.textContent='Reçu !'; btn.style.display='none'; }
+    else throw new Error();
+  } catch(e){ st.style.display='block'; st.style.borderColor='#dc2626'; st.textContent='Erreur.'; btn.textContent='Réessayer'; btn.disabled=false; }
+}
+
+async function envoyerDevis(){
+  var nom=$('f-nom').value.trim(), tel=$('f-tel').value.trim(), type=$('f-type').value, msg=$('f-msg').value.trim();
+  var st=$('form-status'), btn=$('form-btn');
+  if(!nom||!tel){ st.style.display='block'; st.style.borderColor='#facc15'; st.textContent='Nom et téléphone requis.'; return; }
+  btn.textContent='Envoi...'; btn.disabled=true;
+  try {
+    var res = await fetch('https://formspree.io/f/'+C.formspree, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nom:nom, telephone:tel, besoin:type, message:msg}) });
+    st.style.display='block';
+    if(res.ok){
+      st.style.borderColor='#10b981'; st.style.color='#10b981'; st.textContent='Demande envoyée !'; btn.style.display='none';
+      ['f-nom','f-tel','f-msg'].forEach(id=>$(id).value=''); $('f-type').value='';
+    } else throw new Error();
+  } catch(e){ st.style.display='block'; st.style.borderColor='#dc2626'; st.style.color='#dc2626'; st.textContent='Erreur.'; btn.textContent='Réessayer'; btn.disabled=false; }
+}
+
+function initCookies(){ if(!localStorage.getItem('alinead_cookie')) $('cookie').style.display='flex'; else if(localStorage.getItem('alinead_cookie')==='ok' && typeof gtag!=='undefined') gtag('consent','update',{analytics_storage:'granted'}); }
+function accepterCookies(){ localStorage.setItem('alinead_cookie','ok'); $('cookie').style.display='none'; if(typeof gtag!=='undefined') gtag('consent','update',{analytics_storage:'granted'}); }
+function refuserCookies(){ localStorage.setItem('alinead_cookie','no'); $('cookie').style.display='none'; }
+initCookies();
+</script>
+</body>
+</html>
